@@ -1,0 +1,62 @@
+{
+  "name": "hyper-racer",
+  "version": "1.0.0",
+  "description": "Universal algorithm racing, benchmarking, and adaptive optimization engine for Bun and Node.js",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./reporter": {
+      "import": {
+        "types": "./dist/reporter/terminal.d.ts",
+        "default": "./dist/reporter/terminal.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "prebuild": "npm run clean",
+    "test": "node --test dist/tests/index.test.js",
+    "test:src": "node --loader ts-node/esm --test tests/index.test.ts",
+    "test:bun": "bun test tests/index.test.ts",
+    "benchmark": "node --loader ts-node/esm examples/showcase.ts",
+    "benchmark:bun": "bun run examples/showcase.ts",
+    "lint": "eslint 'src/**/*.ts' 'tests/**/*.ts' 'examples/**/*.ts'",
+    "format": "prettier --write 'src/**/*.ts' 'tests/**/*.ts' 'examples/**/*.ts'"
+  },
+  "keywords": [
+    "benchmark",
+    "benchmarking",
+    "performance",
+    "algorithm",
+    "racing",
+    "optimization",
+    "adaptive-routing",
+    "profiler",
+    "bun",
+    "nodejs",
+    "typescript"
+  ],
+  "author": "HyperRacer Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.2"
+  }
+}
